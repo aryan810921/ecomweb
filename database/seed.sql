@@ -1,0 +1,2 @@
+-- Add products through the application so every product has an S3 image.
+-- This file intentionally contains no sample rows.

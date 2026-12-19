@@ -1,0 +1,5 @@
+import ProductCard from './ProductCard.jsx';
+
+export default function ProductList({ products, loading, error, onRetry }) {
+  return <section className="catalogue section-wrap" id="products"><div className="section-heading"><div><p className="eyebrow">THE LITTLE GOODS EDIT</p><h2>Things to keep close.</h2></div><span className="item-count">{loading ? '…' : `${products.length} ${products.length === 1 ? 'good thing' : 'good things'}`}</span></div>{loading ? <div className="state-card"><span className="spinner"/>Finding the good things…</div> : error ? <div className="state-card state-error"><p>{error}</p><button className="text-button" onClick={onRetry}>Try again ↗</button></div> : products.length === 0 ? <div className="state-card empty-state"><span>✳</span><h3>A little space for something lovely.</h3><p>There are no products just yet. Add the first one below.</p><a className="text-button" href="#add-product">Add a product ↗</a></div> : <div className="product-grid">{products.map((product, index) => <ProductCard key={product.id} product={product} index={index}/>)}</div>}</section>;
+}

@@ -1,0 +1,3 @@
+export default function ProductCard({ product, index }) {
+  return <article className="product-card"><div className={`product-image image-tone-${index % 4}`}>{product.imageUrl ? <img src={product.imageUrl} alt={product.name} loading="lazy"/> : <div className="image-fallback" aria-hidden="true">✳</div>}<span className="product-number">{String(index + 1).padStart(2, '0')}</span></div><div className="product-meta"><div><h3>{product.name}</h3><p>{product.description || 'A thoughtful thing for your everyday.'}</p></div><span className="price">₹{Number(product.price).toFixed(2)}</span></div></article>;
+}
